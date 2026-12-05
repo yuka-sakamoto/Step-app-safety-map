@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Docker / macOS など
+.DS_Store
+postgres_data/
