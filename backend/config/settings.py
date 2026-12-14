@@ -138,3 +138,17 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CORS_ALLOWED_ORIGINS = ["http://localhost:5173"]
+
+CORS_ALLOW_CREDENTIALS = True
+CSRF_TRSTED_ORIGINS = ["http://localhost:5137"]
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTENTICATION_CLASSESE":[
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES":[
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+}
+
+CSRF_TRUSTED_ORIGINS = ["http://localhost:5173"]
