@@ -22,7 +22,9 @@ def health(request):
     return JsonResponse({"status": "ok"})
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("admin/", admin.site.urls),
     path("api/health/", health),
     path("api/", include("accounts.urls")),
+    path("api/", include("hazards.urls")),
+    path("api-auth/", include("rest_framework.urls")),  # 動作確認用(あとで削除)
 ]
