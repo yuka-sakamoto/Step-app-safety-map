@@ -152,3 +152,5 @@ REST_FRAMEWORK = {
 }
 
 CSRF_TRUSTED_ORIGINS = ["http://localhost:5173"]
+
+LOGIN_REDIRECT_URL = "/api/hazards/"
