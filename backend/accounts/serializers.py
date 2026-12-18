@@ -22,3 +22,11 @@ class UserSummarySerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ("id", "username")
+
+class UserManageSerializer(serializers.ModelSerializer):
+    """U-01 一覧・　U-02　権限変更用（変更できるのはroleのみ）"""
+    
+    class Meta:
+        model = User
+        fields = ("id", "username", "email", "role")
+        read_only_fields = ("id", "username", "email")

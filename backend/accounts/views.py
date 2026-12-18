@@ -1,12 +1,15 @@
 from django.contrib.auth import authenticate, login, logout
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
-from rest_framework import status
+from rest_framework import filters, mixins, status, viewsets
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .serializers import LoginSerializer, UserSerializer
+from .models import User
+from .permissions import IsSchoolAdmin
+from .serializers import LoginSerializer, UserManageSerializer, UserSerializer
 
 
 class CsrfView(APIView):
@@ -61,3 +64,24 @@ class MeView(APIView):
 
     def get(self, request):
         return Response(UserSerializer(request.user).data)
+
+class UserViewSet(
+    mixins.ListModelMixin,
+    mixins.UpdateModelMixin,
+    viewsets.GenericViewSet,
+):
+    """U-01　ユーザー一覧・検索、U-02　権限変更"""
+    
+    serializer_class = UserManageSerializer
+    permission_classes = [IsSchoolAdmin]
+    http_method_names = ["get", "patch", "head", "options"]
+    filter_backends = [filters.SearchFilter]
+    search_fields = ["username", "email"]
+    
+    def get_queryset(self):
+        return User.objects.filter(school=self.request.user.school).order_by("email")
+    
+    def perform_update(self, serializer):
+        if serializer.instance.pk == self.request.user.pk:
+            raise PermissionDenied("自分自身の権限は変更できません。")
+        serializer.save()

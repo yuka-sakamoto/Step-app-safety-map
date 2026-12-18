@@ -25,3 +25,16 @@ class IsAuthorOrAdmin(BasePermission):
     def has_object_permission(self, request, view, obj):
         user = request.user
         return obj.user_id == user.id or user.role == "admin"
+
+
+class IsSchoolAdmin(BasePermission):
+    """学校が設定された管理者のみ"""
+
+    def has_permission(self, request, view):
+        user = request.user
+        return bool(
+            user
+            and user.is_authenticated
+            and user.school_id
+            and user.role == "admin"
+        )
