@@ -43,6 +43,9 @@ class Comment(models.Model):
     content = models.TextField("コメント本文")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        ordering = ["created_at"]
 
     def __str__(self):
         return f"{self.user} on {self.hazard_point}"
