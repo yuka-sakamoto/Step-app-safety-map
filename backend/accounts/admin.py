@@ -41,4 +41,6 @@ class CustomUserAdmin(UserAdmin):
     )
 
 
-admin.site.register(School)
+@admin.register(School)
+class SchoolAdmin(admin.ModelAdmin):
+    list_display = ("name", "invite_code")

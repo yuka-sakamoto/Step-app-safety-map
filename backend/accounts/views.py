@@ -5,11 +5,18 @@ from rest_framework import filters, mixins, status, viewsets
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from .models import User
 from .permissions import IsSchoolAdmin
-from .serializers import LoginSerializer, UserManageSerializer, UserSerializer
+from .serializers import (
+    LoginSerializer,
+    ProfileUpdateSerializer,
+    RegisterSerializer,
+    UserManageSerializer,
+    UserSerializer,
+)
 
 
 class CsrfView(APIView):
@@ -45,6 +52,29 @@ class LoginView(APIView):
 
         login(request, user)
         return Response(UserSerializer(user).data)
+    
+@method_decorator(csrf_protect, name="dispatch")
+class RegisterView(APIView):
+    """新規登録(招待コード必須・閲覧者として登録)"""
+
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "register"
+
+    def post(self, request):
+        serializer = RegisterSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+
+        user = User.objects.create_user(
+            username=data["username"],
+            email=data["email"],
+            password=data["password"],
+            school=data["school"],
+            role=User.Role.VIEWER,
+        )
+        login(request, user)
+        return Response(UserSerializer(user).data, status=status.HTTP_201_CREATED)
 
 
 class LogoutView(APIView):
@@ -58,11 +88,18 @@ class LogoutView(APIView):
 
 
 class MeView(APIView):
-    """A-03 ログインユーザー情報取得"""
+    """A-03 ログインユーザー情報取得、表示名の変更"""
 
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
+        return Response(UserSerializer(request.user).data)
+    def patch(self, request):
+        serializer = ProfileUpdateSerializer(
+            request.user, data=request.data, partial=True
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
         return Response(UserSerializer(request.user).data)
 
 class UserViewSet(
