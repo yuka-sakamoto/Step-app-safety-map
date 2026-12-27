@@ -1,0 +1,20 @@
+.legend {
+  display: flex;
+  gap: 16px;
+  padding: 0;
+  margin: 16px 0;
+  list-style: none;
+}
+
+.dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 50%;
+}
+
+.error {
+  color: #b00020;
+}

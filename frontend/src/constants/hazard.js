@@ -1,0 +1,12 @@
+export const CATEGORY = {
+  traffic: { label: "交通安全", color: "#EE0B0F" },
+  suspicious: { label: "不審者", color: "#02FF1F" },
+  other: { label: "その他", color: "#E9E032" },
+};
+
+//数字が大きいほど危険（３が一番危険）
+export const SEVERITY_LEVEL = {
+  low: 1,
+  medium: 2,
+  high: 3,
+};
