@@ -10,3 +10,13 @@ export const SEVERITY_LEVEL = {
   medium: 2,
   high: 3,
 };
+
+export function formatDate(iso) {
+  return new Date(iso).toLocaleString("ja-JP", {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}

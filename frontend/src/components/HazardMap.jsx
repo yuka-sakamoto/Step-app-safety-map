@@ -1,9 +1,9 @@
-import { CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
+import { CircleMarker, MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { CATEGORY, SEVERITY_LEVEL } from "../constants/hazard";
+import { CATEGORY } from "../constants/hazard";
 import styles from "./HazardMap.module.css";
 
-export default function HazardMap({ center, hazards }) {
+export default function HazardMap({ center, hazards, selectedId, onSelect }) {
   return (
     <MapContainer center={center} zoom={16} className={styles.map}>
       <TileLayer
@@ -14,20 +14,15 @@ export default function HazardMap({ center, hazards }) {
         <CircleMarker
           key={h.id}
           center={[h.latitude, h.longitude]}
-          radius={12}
+          radius={h.id === selectedId ? 16 : 12}
+          eventHandlers={{ click: () => onSelect(h.id) }}
           pathOptions={{
             color: "#ffffff",
             weight: 2,
             fillColor: CATEGORY[h.category].color,
             fillOpacity: 0.9,
           }}
-        >
-          <Popup>
-            <strong>{h.title}</strong>
-            <br />
-            {CATEGORY[h.category].label} / 危険度: {SEVERITY_LEVEL[h.severity]}
-          </Popup>
-        </CircleMarker>
+        />
       ))}
     </MapContainer>
   );
