@@ -5,12 +5,14 @@ import { useAuth } from "../auth/AuthContext";
 import HazardMap from "../components/HazardMap";
 import { CATEGORY } from "../constants/hazard";
 import styles from "./HomePage.module.css";
+import HazardDetail from "../components/HazardDetail";
 
 export default function HomePage() {
   const { user } = useAuth();
   const [hazards, setHazards] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedId, setSelectedId] = useState(null);
 
   useEffect(() => {
     const load = async () => {
@@ -41,7 +43,12 @@ export default function HomePage() {
       {loading ? (
         <p>読み込み中...</p>
       ) : (
-        <HazardMap center={center} hazards={hazards} />
+        <HazardMap
+          center={center}
+          hazards={hazards}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+        />
       )}
 
       <ul className={styles.legend}>
@@ -53,6 +60,13 @@ export default function HomePage() {
         ))}
       </ul>
       <p>危険度は　1~3 の数字で表示します（3が一番危険）</p>
+      {selectedId && (
+        <HazardDetail
+          key={selectedId}
+          hazardId={selectedId}
+          onClose={() => setSelectedId(null)}
+        />
+      )}
     </div>
   );
 }
