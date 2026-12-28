@@ -39,6 +39,12 @@ export default function HomePage() {
         <Link to="/mypage">マイページ</Link>
       </p>
 
+      {user.role === "admin" && (
+        <p>
+          <Link to="/admin/edit">地点登録ページ</Link>
+        </p>
+      )}
+
       {error && <p className={styles.error}>{error}</p>}
       {loading ? (
         <p>読み込み中...</p>
