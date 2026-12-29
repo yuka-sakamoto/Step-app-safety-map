@@ -8,6 +8,7 @@ import MyPage from "./pages/MyPage";
 import RegisterPage from "./pages/RegisterPage";
 import RequireAdmin from "./components/RequireAdmin";
 import AdminEditPage from "./pages/AdminEditPage";
+import UserManagePage from "./pages/UserManagePage";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
               <Route path="/mypage" element={<MyPage />} />
               <Route element={<RequireAdmin />}>
                 <Route path="/admin/edit" element={<AdminEditPage />} />
+                <Route path="/admin/users" element={<UserManagePage />} />
               </Route>
             </Route>
           </Route>
