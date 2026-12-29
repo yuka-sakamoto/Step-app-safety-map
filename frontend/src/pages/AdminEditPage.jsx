@@ -118,6 +118,9 @@ export default function AdminEditPage() {
       <p>
         <Link to="/">トップページ</Link>
       </p>
+      <p>
+        <Link to="/admin/users">ユーザー管理</Link>
+      </p>
       <h2>地点の登録・編集</h2>
       <p>
         登録したい場所を、地図でタップしてください。すでにある印をタップすると、編集と削除ができます。
