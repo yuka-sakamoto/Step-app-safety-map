@@ -63,7 +63,9 @@ export default function UserManagePage() {
   return (
     <div>
       <p>
-        <Link to="/admin/edit">地点の登録・編集にもどる</Link>
+        <Link to="/admin/edit" className={styles.btnPrimary}>
+          地点の登録・編集にもどる
+        </Link>
       </p>
       <h2>ユーザー管理</h2>
 

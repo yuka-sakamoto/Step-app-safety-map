@@ -116,11 +116,11 @@ export default function AdminEditPage() {
   return (
     <div>
       <p>
-        <Link to="/">トップページ</Link>
+        <Link to="/" className={styles.btnPrimary}>
+          トップページ
+        </Link>
       </p>
-      <p>
-        <Link to="/admin/users">ユーザー管理</Link>
-      </p>
+
       <h2>地点の登録・編集</h2>
       <p>
         登録したい場所を、地図でタップしてください。すでにある印をタップすると、編集と削除ができます。
@@ -164,6 +164,11 @@ export default function AdminEditPage() {
         />
       )}
       {!target && error && <p className={styles.error}>{error}</p>}
+      <p>
+        <Link to="/admin/users" className={styles.btnPrimary}>
+          ユーザー管理
+        </Link>
+      </p>
     </div>
   );
 }

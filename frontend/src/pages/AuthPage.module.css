@@ -21,17 +21,23 @@
   width: 100%;
   padding: 14px;
   border: none;
+  margin: 4px 0;
   border-radius: 8px;
+  color: var(--color-blue);
 }
 
 .button {
   width: 100%;
   padding: 14px;
+  margin-top: 40px;
   font-weight: 700;
+  font-size: 32px;
   background: var(--color-purple);
+  color: var(--color-blue);
   border: none;
   border-radius: 8px;
   cursor: pointer;
+  box-shadow: 0 4px 12px rgb(203, 183, 245, 0.2);
 }
 
 .error {

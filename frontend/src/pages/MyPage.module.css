@@ -1,0 +1,14 @@
+.btnPrimary {
+  display: block;
+  padding: 12px;
+  font-weight: 700;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  background: var(--color-purple);
+  border-radius: 8px;
+}
+
+.btnMargin {
+  margin-top: 64px;
+}
