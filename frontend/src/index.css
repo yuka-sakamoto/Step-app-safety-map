@@ -5,7 +5,7 @@
   --color-purple: #cbb7f5;
   --color-green: #bfe8c8;
   --color-blue: #7addf2;
-  --color-text: #333333;
+  --color-text: #ffffff;
   --color-white: #ffffff;
 }
 
@@ -26,4 +26,12 @@ button,
 input {
   font-family: inherit;
   font-size: inherit;
+}
+
+a {
+  font-weight: 600;
+}
+
+h2 {
+  text-align: center;
 }

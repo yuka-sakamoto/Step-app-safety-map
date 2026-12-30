@@ -36,14 +36,10 @@ export default function HomePage() {
   return (
     <div>
       <p>
-        <Link to="/mypage">マイページ</Link>
+        <Link to="/mypage" className={styles.btnPrimary}>
+          マイページ
+        </Link>
       </p>
-
-      {user.role === "admin" && (
-        <p>
-          <Link to="/admin/edit">地点登録ページ</Link>
-        </p>
-      )}
 
       {error && <p className={styles.error}>{error}</p>}
       {loading ? (
@@ -65,13 +61,21 @@ export default function HomePage() {
           </li>
         ))}
       </ul>
-      <p>危険度は　1~3 の数字で表示します（3が一番危険）</p>
+      <p>危険度は　1~3 の数字で表示します（3が最も危険）</p>
       {selectedId && (
         <HazardDetail
           key={selectedId}
           hazardId={selectedId}
           onClose={() => setSelectedId(null)}
         />
+      )}
+
+      {user.role === "admin" && (
+        <p class="btn--primary">
+          <Link to="/admin/edit" className={styles.btnPrimary}>
+            地点登録ページ
+          </Link>
+        </p>
       )}
     </div>
   );

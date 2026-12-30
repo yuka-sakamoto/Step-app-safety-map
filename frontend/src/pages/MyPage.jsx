@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { ROLE_LABEL } from "../constants/user";
+import mystyles from "./MyPage.module.css";
+import styles from "./AuthPage.module.css";
 
 export default function MyPage() {
   const { user, setUser } = useAuth();
@@ -35,16 +37,18 @@ export default function MyPage() {
       <h2>マイページ</h2>
 
       <form onSubmit={handleSubmit}>
-        <label>
-          なまえ
+        <div className={styles.field}>
           <input
+            className={styles.input}
             type="text"
             value={userName}
             onChange={(e) => setUserName(e.target.value)}
             required
           />
-        </label>
-        <button type="submit">変更する</button>
+        </div>
+        <button className={mystyles.btnPrimary} type="submit">
+          変更する
+        </button>
       </form>
       {message && <p>{message}</p>}
       {error && <p>{error}</p>}
@@ -55,11 +59,18 @@ export default function MyPage() {
 
       {user.role === "admin" && (
         <p>
-          <Link to="/admin/edit">地点登録ページ</Link>
+          <Link
+            to="/admin/edit"
+            className={`${mystyles.btnPrimary} ${mystyles.btnMargin}`}
+          >
+            地点登録ページ
+          </Link>
         </p>
       )}
       <p>
-        <Link to="/">トップにもどる</Link>
+        <Link to="/" className={mystyles.btnPrimary}>
+          トップにもどる
+        </Link>
       </p>
     </div>
   );
