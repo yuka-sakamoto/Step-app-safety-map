@@ -16,7 +16,11 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
     const res = await login(email, password);
-    if (!res.ok) {
+    if (res.status === 0) {
+      setError(
+        "サーバーにつながりません。時間をおいて、もう一度お試しください。",
+      );
+    } else {
       setError(res.data?.detail || "ログインできませんでした");
     }
   };
