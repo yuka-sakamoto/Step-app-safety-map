@@ -3,6 +3,7 @@
   margin-top: 16px;
   background: var(--color-white);
   border-radius: 16px;
+  color: black;
 }
 
 .close {
