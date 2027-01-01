@@ -225,3 +225,4 @@ __marimo__/
 # Docker / macOS など
 .DS_Store
 postgres_data/
+staticfiles/
